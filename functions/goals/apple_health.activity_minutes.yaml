@@ -21,7 +21,6 @@ instanceNameTemplate: Exercise for ${self.cfg.minutes} minutes
 excludePlatforms:
   - android
 shortDescription: Exercise for a certain number of minutes.
-boundPlugin: apple_health
 quickstartMigration:
   pluginId: apple_health
   qsId: activity_minutes

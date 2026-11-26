@@ -34,7 +34,6 @@ instanceNameTemplate: |-
   ${let task = find(self.instance.params.schema.properties.query.metadata.uiSuggestions, #.value==self.cfg.query)?.name ?? self.cfg.query; "Finish all your tasks. Filter: " + task
   }
 shortDescription: Finish all of the tasks in a list based on a Todoist filter.
-boundPlugin: github.com/digital-carrot-app/plugins:todoist
 quickstartMigration:
   pluginId: github.com/digital-carrot-app/plugins:todoist
   qsId: complete_all

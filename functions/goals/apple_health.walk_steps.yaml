@@ -17,7 +17,6 @@ requiredData:
         dataSourceName: Steps
 instanceNameTemplate: Walk ${self.cfg.steps} steps
 shortDescription: Walk a certain number of steps every day.
-boundPlugin: apple_health
 quickstartMigration:
   pluginId: apple_health
   qsId: walk_steps

@@ -22,7 +22,6 @@ requiredData:
         dataSourceName: Steps
 instanceNameTemplate: Walk ${self.cfg.steps} steps
 shortDescription: Walk a certain number of steps every day.
-boundPlugin: github.com/digital-carrot-app/plugins:oura
 quickstartMigration:
   pluginId: github.com/digital-carrot-app/plugins:oura
   qsId: steps

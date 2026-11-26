@@ -25,7 +25,6 @@ requiredData:
         functionParamExpr: '{location: self.cfg.location}'
         dataSourceName: Spent time in a Location
 shortDescription: Spent a certain amount of time in a location based on your phone's GPS
-boundPlugin: github.com/digital-carrot-app/plugins:location
 quickstartMigration:
   pluginId: github.com/digital-carrot-app/plugins:location
   qsId: time_in_location

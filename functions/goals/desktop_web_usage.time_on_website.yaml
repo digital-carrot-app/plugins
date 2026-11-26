@@ -23,7 +23,6 @@ requiredData:
         dataSourceName: Time on Website
 instanceNameTemplate: Spend ${self.cfg.minutes} minutes on ${self.cfg.website}
 shortDescription: Spend a certain amount of time on a website that you want to use.
-boundPlugin: desktop_web_usage
 uiConfig:
   defaultIcon:
     materialIcon: timer

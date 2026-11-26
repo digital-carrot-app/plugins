@@ -38,23 +38,11 @@ requiredData:
         dataSourceName: Timed Daily Task
 instanceNameTemplate: Spend ${self.cfg.minutes} minutes on '${self.cfg.name}'
 shortDescription: A daily task that requires you to spend a certain amount of time on it.
-boundPlugin: manual_goal
 uiConfig:
   defaultIcon:
     materialIcon: timelapse
   defaultColor:
     color: blue
-  overviewWidgets:
-    toggle:
-      id: timer_toggle
-      plugin: manual_goal
-      function: |2-
-        											{
-        												data_source_id: self.instance.linkedData["time_tracker"].dataSourceId,
-        												toggle_task_name: self.cfg.name,
-        												current_task: data.time_tracker?.current_task ?? "",
-        											}
-
   controlWidget:
     id: timer_toggle
     plugin: manual_goal

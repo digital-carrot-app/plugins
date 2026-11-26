@@ -10,22 +10,22 @@ requiredData:
         dataSourceName: Daily Task
 conditionWidgets:
   rightBox:
-    id: manual_goal_toggle
-    plugin: manual_goal
-    function: |2-
-      										{
-      											data_source_id: self.instance.linkedData["single_task"].dataSourceId,
-      											show_title: false,
-      											is_completed: data.single_task.completed,
-      										}
 
 shortDescription: A single task that you have to manually check off every day.
-boundPlugin: manual_goal
 uiConfig:
   defaultIcon:
     materialIcon: task_alt
   defaultColor:
     color: indigo
+  controlWidget:
+    id: manual_goal_toggle
+    plugin: manual_goal
+    function: |
+      {
+        data_source_id: self.instance.linkedData["single_task"].dataSourceId,
+        show_title: false,
+        is_completed: data.single_task.completed,
+      }
 
 quickstartMigration:
   pluginId: manual_goal

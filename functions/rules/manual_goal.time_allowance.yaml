@@ -87,7 +87,6 @@ requiredData:
         createUnique: true
         dataSourceName: Timed Unblock
 instanceNameTemplate: ${self.cfg.minutes} minutes of access per day
-boundPlugin: manual_goal
 uiConfig:
   defaultIcon:
     materialIcon: hourglass_full

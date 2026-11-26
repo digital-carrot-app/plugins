@@ -9,7 +9,6 @@ requiredData:
         dataSourceName: Complete Tasks
 instanceNameTemplate: Finish everything on your todo list.
 shortDescription: Don't have any due or overdue items in the Reminders app.
-boundPlugin: apple_reminders
 quickstartMigration:
   pluginId: apple_reminders
   qsId: no_overdue

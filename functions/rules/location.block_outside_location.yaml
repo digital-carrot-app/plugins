@@ -24,7 +24,6 @@ requiredData:
         functionParamExpr: '{location: self.cfg.location}'
         dataSourceName: Block outside Location
 shortDescription: Block distractions when you're outside of a specific location
-boundPlugin: github.com/digital-carrot-app/plugins:location
 quickstartMigration:
   pluginId: github.com/digital-carrot-app/plugins:location
   qsId: block_outside_location

@@ -54,7 +54,6 @@ requiredData:
         dataSourceName: Lose Weight
 instanceNameTemplate: Achieve a weight of ${self.cfg.target}_weight.
 shortDescription: Lose a specific amount of weight over time.
-boundPlugin: apple_health
 quickstartMigration:
   pluginId: apple_health
   qsId: weight_loss

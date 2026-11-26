@@ -98,12 +98,21 @@ instanceNameTemplate: |-
 
   start + " to " + end +" on " +join(map(self.cfg.dayOfWeek, weekdays[string(#)]), ", ")}
 shortDescription: Block or unblock your distractions based on a weekly schedule
-boundPlugin: schedule_breaks
 uiConfig:
   defaultIcon:
     materialIcon: calendar_month
   defaultColor:
     color: gold
+  overviewWidgets:
+    schedule:
+      id: schedule
+      plugin: schedule_breaks
+      function: |
+        {
+          startTime: self.cfg.startTime,
+          endTime: self.cfg.endTime,
+          weekdays: self.cfg.dayOfWeek,
+        }
 quickstartMigration:
   pluginId: schedule_breaks
   qsId: single_schedule
