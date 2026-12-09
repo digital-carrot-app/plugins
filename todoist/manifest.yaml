@@ -15,6 +15,10 @@ imports:
   http:
     httpClient:
       baseUrl: https://todoist.com
+  cached_tasks:
+    storage:
+      schema_key: completed_tasks
+      resets: daily
 dataPlugin:
   exports:
     tasks:
@@ -86,6 +90,13 @@ premade_widgets:
                   children: []
 
 schemas:
+  completed_tasks:
+    type_input: object
+    properties:
+      task_ids:
+        type_input: array
+        items:
+          type_input: string
   pluginConfig:
     type_input: object
     properties:
@@ -107,6 +118,10 @@ schemas:
       pending_tasks_count:
         title: Number of Unfinished Tasks
         type_input: integer
+      deferred_task_count:
+        title: Deferred tasks
+        type_input: integer
+        description: Number of tasks that were originally due in this filter but were deferred
       tasks:
         title: Tasks
         description: A list of tasks returned by todoist
