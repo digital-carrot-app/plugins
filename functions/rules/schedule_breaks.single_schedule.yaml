@@ -1,86 +1,17 @@
-expression: |2-
-  								if data.single_schedule.version == 1 {
-  									{
-  										"is_active": data.single_schedule.inSchedule,
-  										"activate_at": data.single_schedule.currentStartsAt,
-  										"deactivate_at": data.single_schedule.currentEndsAt,
-  									}
-  								} else {
-  									data.single_schedule.currentEndsAt == "" ? false : data.single_schedule.currentEndsAt
-  								}
-paramSchema:
-  title: Schedule
-  type_input: object
-  properties:
-    dayOfWeek:
-      title: Week days
-      description: Select the days of the week that you would like to apply this schedule to
-      type_input: array
-      items:
-        type_input: integer
-        enum:
-          - 0
-          - 1
-          - 2
-          - 3
-          - 4
-          - 5
-          - 6
-      metadata:
-        uiSuggestions:
-          - name: Sunday
-            value: 0
-          - name: Monday
-            value: 1
-          - name: Tuesday
-            value: 2
-          - name: Wednesday
-            value: 3
-          - name: Thursday
-            value: 4
-          - name: Friday
-            value: 5
-          - name: Saturday
-            value: 6
-        multipleSelection:
-          itemType: integer
-        displayOrder: 1
-      minItems: 1
-    endTime:
-      title: End Time
-      description: Time of day when the schedule will end
-      type_input: object
-      properties:
-        hour:
-          type_input: integer
-        minute:
-          type_input: integer
-      required:
-        - hour
-        - minute
-      metadata:
-        timePicker: {}
-        displayOrder: 3
-    startTime:
-      title: Start Time
-      description: Time of day when the schedule will start
-      type_input: object
-      properties:
-        hour:
-          type_input: integer
-        minute:
-          type_input: integer
-      required:
-        - hour
-        - minute
-      metadata:
-        timePicker: {}
-        displayOrder: 2
-  required:
-    - dayOfWeek
-    - startTime
-    - endTime
 name: Weekly Schedule
+shortDescription: Block or unblock your distractions based on a weekly schedule
+expression: |
+  if data.single_schedule.version == 1 {
+    {
+    "is_active": data.single_schedule.inSchedule,
+    "activate_at": data.single_schedule.currentStartsAt,
+    "deactivate_at": data.single_schedule.currentEndsAt,
+    }
+  } else {
+    data.single_schedule.currentEndsAt == "" ? false : data.single_schedule.currentEndsAt
+  }
+paramSchema:
+  ref: plugin://schedule_breaks#weekSchedule
 requiredData:
   single_schedule:
     dataSources:
@@ -97,36 +28,35 @@ instanceNameTemplate: |-
   let start = date(string(self.cfg.startTime.hour) + ":" +string(self.cfg.startTime.minute), "15:4").Format("3:04 pm");
 
   start + " to " + end +" on " +join(map(self.cfg.dayOfWeek, weekdays[string(#)]), ", ")}
-shortDescription: Block or unblock your distractions based on a weekly schedule
 uiConfig:
   defaultIcon:
     materialIcon: calendar_month
   defaultColor:
     color: gold
+  requiredWidgets:
+    - schedule
   overviewWidgets:
     schedule:
       id: schedule
       plugin: schedule_breaks
       function: |
         {
-          startTime: self.cfg.startTime,
-          endTime: self.cfg.endTime,
           weekdays: self.cfg.dayOfWeek,
         }
 quickstartMigration:
   pluginId: schedule_breaks
   qsId: single_schedule
   funcId: single_schedule
-  expressionTemplate: |2-
-    								if $qs.data.single_schedule.version == 1 {
-    									{
-    										"is_active": $qs.data.single_schedule.inSchedule,
-    										"activate_at": $qs.data.single_schedule.currentStartsAt,
-    										"deactivate_at": $qs.data.single_schedule.currentEndsAt,
-    									}
-    								} else {
-    									$qs.data.single_schedule.currentEndsAt == "" ? false : $qs.data.single_schedule.currentEndsAt
-    								}
+  expressionTemplate: |
+    if $qs.data.single_schedule.version == 1 {
+      {
+        "is_active": $qs.data.single_schedule.inSchedule,
+        "activate_at": $qs.data.single_schedule.currentStartsAt,
+        "deactivate_at": $qs.data.single_schedule.currentEndsAt,
+      }
+    } else {
+      $qs.data.single_schedule.currentEndsAt == "" ? false : $qs.data.single_schedule.currentEndsAt
+    }
 rule:
   allowedActions:
     - block_blocklist

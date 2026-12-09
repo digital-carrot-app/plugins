@@ -9,14 +9,11 @@ expression: |2-
 paramSchema:
   properties:
     days:
-      type_input: array
-      items:
-        properties:
-          day:
-            type_input: integer
-          month:
-            type_input: integer
-      minItems: 1
+      title: Skip Days
+      description: Select days to skip
+      metadata:
+        dayPicker:
+          multiple_select: true
 name: Skip Day
 shortDescription: Skip this goal on specific days of the year.
 skipDay: {}

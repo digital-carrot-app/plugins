@@ -21,3 +21,14 @@ uiConfig:
     materialIcon: checklist
   defaultColor:
     color: indigo
+  overviewWidgets:
+    todos:
+      plugin: apple_reminders
+      id: due_tasks
+      function: |
+          {
+            tasks: map(data.due_today.reminders, {{
+              name: .title,
+              isDone: .is_complete,
+            }})
+          }

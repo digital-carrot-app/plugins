@@ -1,6 +1,6 @@
 name: Timed Unblock
 shortDescription: Lets you unblock this list for a set number of minutes per day.
-expression: |2
+expression: |
   let last_started = data.time_tracker.last_started ?? "";
   let since_start = last_started == "" ? 0 : (now() - date(last_started)).Minutes();
   let earned_minutes = if self.cfg.select_var != nil {
@@ -95,18 +95,18 @@ uiConfig:
   controlWidget:
     id: timer_toggle
     plugin: manual_goal
-    function: |2-
-      										{
-      											data_source_id: self.instance.linkedData["time_tracker"].dataSourceId,
-      											toggle_task_name: "Unblock distractions",
-      											current_task: data.time_tracker?.current_task ?? "",
-      										}
+    function: |
+      {
+        data_source_id: self.instance.linkedData["time_tracker"].dataSourceId,
+        toggle_task_name: "Unblock distractions",
+        current_task: data.time_tracker?.current_task ?? "",
+      }
 
 quickstartMigration:
   pluginId: manual_goal
   qsId: time_allowance
   funcId: time_tracker
-  expressionTemplate: |2
+  expressionTemplate: |
     let last_started = $qs.data.time_tracker.last_started ?? "";
     let since_start = last_started == "" ? 0 : (now() - date(last_started)).Minutes();
     let remainder = $qs.cfg.minutes - $qs.data.time_tracker.total_time - since_start;
