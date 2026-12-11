@@ -22,6 +22,9 @@ requiredData:
         dataSourceName: Steps
 instanceNameTemplate: Walk ${self.cfg.steps} steps
 shortDescription: Walk a certain number of steps every day.
+checkEditCommitted:
+  expression: |
+    modified.steps == current.steps ? "allow" : (modified.steps > current.steps ? "warn" : "challenge")
 quickstartMigration:
   pluginId: github.com/digital-carrot-app/plugins:oura
   qsId: steps

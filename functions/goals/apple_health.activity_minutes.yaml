@@ -21,6 +21,9 @@ instanceNameTemplate: Exercise for ${self.cfg.minutes} minutes
 excludePlatforms:
   - android
 shortDescription: Exercise for a certain number of minutes.
+checkEditCommitted:
+  expression: |
+    modified.minutes == current.minutes ? "allow" : (modified.minutes > current.minutes ? "warn" : "challenge")
 quickstartMigration:
   pluginId: apple_health
   qsId: activity_minutes

@@ -1,5 +1,13 @@
 name: Timed Unblock
 shortDescription: Lets you unblock this list for a set number of minutes per day.
+checkEditCommitted:
+  expression: |
+    let cv = current.select_var ?? [];
+    let mv = modified.select_var ?? [];
+    let cvJson = map(cv, toJSON(#));
+    let onlyRemoved = all(mv, (toJSON(#) in cvJson));
+    modified.minutes == current.minutes && toJSON(cv) == toJSON(mv) ? "allow" :
+      (modified.minutes <= current.minutes && onlyRemoved ? "warn" : "challenge")
 expression: |
   let last_started = data.time_tracker.last_started ?? "";
   let since_start = last_started == "" ? 0 : (now() - date(last_started)).Minutes();

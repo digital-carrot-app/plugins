@@ -19,6 +19,9 @@ paramSchema:
       default: 3
 name: Monthly Passes
 shortDescription: Earn a set number of passes each month.
+checkEditCommitted:
+  expression: |
+    modified.num_passes == current.num_passes ? "allow" : (modified.num_passes < current.num_passes ? "warn" : "challenge")
 passes:
   resetInterval: monthly
 uiConfig:

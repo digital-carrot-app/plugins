@@ -17,6 +17,9 @@ requiredData:
         dataSourceName: Stairs
 instanceNameTemplate: Climb ${self.cfg.stairs} stairs.
 shortDescription: Climb a certain number of stairs.
+checkEditCommitted:
+  expression: |
+    modified.stairs == current.stairs ? "allow" : (modified.stairs > current.stairs ? "warn" : "challenge")
 quickstartMigration:
   pluginId: apple_health
   qsId: climb_stairs

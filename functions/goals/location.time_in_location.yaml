@@ -25,6 +25,11 @@ requiredData:
         functionParamExpr: '{location: self.cfg.location}'
         dataSourceName: Spent time in a Location
 shortDescription: Spent a certain amount of time in a location based on your phone's GPS
+checkEditCommitted:
+  expression: |
+    modified.location != current.location ? "challenge" :
+      (modified.time_to_spend == current.time_to_spend ? "allow" :
+        (modified.time_to_spend > current.time_to_spend ? "warn" : "challenge"))
 quickstartMigration:
   pluginId: github.com/digital-carrot-app/plugins:location
   qsId: time_in_location

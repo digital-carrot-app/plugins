@@ -23,6 +23,11 @@ requiredData:
         dataSourceName: Time on Website
 instanceNameTemplate: Spend ${self.cfg.minutes} minutes on ${self.cfg.website}
 shortDescription: Spend a certain amount of time on a website that you want to use.
+checkEditCommitted:
+  expression: |
+    modified.website != current.website ? "challenge" :
+      (modified.minutes == current.minutes ? "allow" :
+        (modified.minutes > current.minutes ? "warn" : "challenge"))
 uiConfig:
   defaultIcon:
     materialIcon: timer

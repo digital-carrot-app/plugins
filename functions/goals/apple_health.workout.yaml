@@ -76,6 +76,12 @@ requiredData:
         dataSourceName: Workout
 instanceNameTemplate: Burn ${self.cfg.calories} calories by working out (${self.cfg.activity})
 shortDescription: Record a workout using a fitness tracker such as an Apple Watch
+checkEditCommitted:
+  expression: |
+    let sameActivity = modified.activity == current.activity;
+    let narrower = current.activity == "ANY" && modified.activity != "ANY";
+    sameActivity && modified.calories == current.calories ? "allow" :
+      ((sameActivity || narrower) && modified.calories >= current.calories ? "warn" : "challenge")
 quickstartMigration:
   pluginId: apple_health
   qsId: workout

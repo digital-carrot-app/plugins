@@ -43,6 +43,12 @@ paramSchema:
       minItems: 1
 name: Weekly rest day
 shortDescription: Skip this goal on a specific day of the week.
+checkEditCommitted:
+  expression: |
+    let c = current.dayOfWeek ?? [];
+    let m = modified.dayOfWeek ?? [];
+    let subset = all(m, (# in c));
+    subset && all(c, (# in m)) ? "allow" : (subset ? "warn" : "challenge")
 skipDay: {}
 uiConfig:
   defaultIcon:

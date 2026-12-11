@@ -16,6 +16,12 @@ paramSchema:
           multiple_select: true
 name: Skip Day
 shortDescription: Skip this goal on specific days of the year.
+checkEditCommitted:
+  expression: |
+    let c = map(current.days ?? [], string(.month) + "-" + string(.day));
+    let m = map(modified.days ?? [], string(.month) + "-" + string(.day));
+    let subset = all(m, (# in c));
+    subset && all(c, (# in m)) ? "allow" : (subset ? "warn" : "challenge")
 skipDay: {}
 uiConfig:
   defaultIcon:

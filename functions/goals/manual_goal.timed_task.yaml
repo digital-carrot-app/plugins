@@ -38,6 +38,9 @@ requiredData:
         dataSourceName: Timed Daily Task
 instanceNameTemplate: Spend ${self.cfg.minutes} minutes on '${self.cfg.name}'
 shortDescription: A daily task that requires you to spend a certain amount of time on it.
+checkEditCommitted:
+  expression: |
+    modified.minutes == current.minutes ? "allow" : (modified.minutes > current.minutes ? "warn" : "challenge")
 uiConfig:
   defaultIcon:
     materialIcon: timelapse

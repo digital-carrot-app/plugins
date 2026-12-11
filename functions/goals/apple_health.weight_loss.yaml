@@ -52,8 +52,19 @@ requiredData:
         functionId: body
         functionParamExpr: '{day: 0}'
         dataSourceName: Lose Weight
-instanceNameTemplate: Achieve a weight of ${self.cfg.target}_weight.
+instanceNameTemplate: Achieve a weight of ${self.cfg.target_weight}.
 shortDescription: Lose a specific amount of weight over time.
+checkEditCommitted:
+  expression: |
+    let sameWeights = modified.initial_weight == current.initial_weight && modified.target_weight == current.target_weight;
+    let sameDates = modified.start_date == current.start_date && modified.target_date == current.target_date;
+    let losing = modified.initial_weight > modified.target_weight && current.initial_weight > current.target_weight;
+    let endOk = modified.target_date == current.target_date ||
+      (losing && !date(modified.target_date).After(date(current.target_date)));
+    sameWeights && sameDates ? "allow" :
+      (modified.initial_weight <= current.initial_weight &&
+       modified.target_weight <= current.target_weight &&
+       modified.start_date == current.start_date && endOk ? "warn" : "challenge")
 quickstartMigration:
   pluginId: apple_health
   qsId: weight_loss
