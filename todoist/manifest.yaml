@@ -24,6 +24,8 @@ dataPlugin:
       paramsSchema: tasks_filter
       type:
         category: productivity
+      instanceNameTemplate: "Tasks matching filter: ${self.cfg.query}"
+
   quickstarts:
     complete_all:
       name: Finish Tasks

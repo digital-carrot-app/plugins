@@ -21,6 +21,8 @@ dataPlugin:
       outputSchema: activity_summary
       type:
         category: health
+      instanceNameTemplate: "Oura Health Data"
+
   quickstarts:
     steps:
       name: Steps

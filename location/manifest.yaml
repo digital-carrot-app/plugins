@@ -13,6 +13,7 @@ dataPlugin:
       paramsSchema: locationCFG
       type:
         category: productivity
+      instanceNameTemplate: "Time spent in ${ctx.appConfig.locations[self.cfg.location].name}"
 
 schemas:
   time_in_location_qs:
