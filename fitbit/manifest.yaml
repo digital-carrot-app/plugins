@@ -1,5 +1,8 @@
 name: Fitbit
 description: Create fitness goals from your fitbit data
+uiConfig:
+  icon:
+    materialIcon: directions_walk
 minimum_app_version: v1.3.0
 isDeprecated:
   notice: Google has dropped support for the Fitbit APIs. You can connect the new Google Health app to Apple or Google Health Connect.
@@ -28,6 +31,11 @@ dataPlugin:
       outputSchema: activity_summary
       type:
         category: health
+      uiConfig:
+        icon:
+          materialIcon: directions_walk
+        color:
+          color: green
   quickstarts:
     steps:
       name: Steps

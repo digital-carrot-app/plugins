@@ -1,5 +1,8 @@
 name: Todoist
 description: Create goals based on your Todoist tasks
+uiConfig:
+  icon:
+    materialIcon: checklist
 imports:
   auth:
     oauth:
@@ -25,6 +28,11 @@ dataPlugin:
       type:
         category: productivity
       instanceNameTemplate: "Tasks matching filter: ${self.cfg.query}"
+      uiConfig:
+        icon:
+          materialIcon: checklist
+        color:
+          color: indigo
 
   quickstarts:
     complete_all:

@@ -1,5 +1,8 @@
 name: Oura (EXPERIMENTAL)
 description: "NOTE: THIS PLUGIN IS STILL UNDER DEVELOPMENT. Create fitness goals from your Oura data"
+uiConfig:
+  icon:
+    materialIcon: bedtime
 minimum_app_version: v1.5.0
 imports:
   auth:
@@ -22,6 +25,11 @@ dataPlugin:
       type:
         category: health
       instanceNameTemplate: "Oura Health Data"
+      uiConfig:
+        icon:
+          materialIcon: directions_walk
+        color:
+          color: green
 
   quickstarts:
     steps:

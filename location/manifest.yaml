@@ -1,5 +1,8 @@
 name: Location
 description: Create goals that require you to physically be in a specific location.
+uiConfig:
+  icon:
+    materialIcon: location_on
 minimumAppVersion: v1.2.0
 imports:
   geofence:
@@ -14,6 +17,11 @@ dataPlugin:
       type:
         category: productivity
       instanceNameTemplate: "Time spent in ${ctx.appConfig.locations[self.cfg.location].name}"
+      uiConfig:
+        icon:
+          materialIcon: location_on
+        color:
+          color: teal
 
 schemas:
   time_in_location_qs:

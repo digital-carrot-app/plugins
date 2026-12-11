@@ -1,6 +1,9 @@
 # Give the plugin a nice human readable name and description
 name: Example Plugin
 description: My exemplary example plugin
+uiConfig:
+  icon:
+    materialIcon: extension
 
 # Declare the minimum version of the app that this plugin can support
 minimum_app_version: v1.2.0
@@ -43,6 +46,14 @@ data_plugin:
       # params_schema defines the parameters that the user must configure to
       # use the function
       params_schema: example_params
+
+      # ui_config gives every data source created from this export a read-only
+      # icon and highlight colour. Users cannot change them.
+      uiConfig:
+        icon:
+          materialIcon: calculate
+        color:
+          color: magenta
 
 # Enforcement plugins let you block stuff. Usually apps and websites, but you can
 # control anything with this.

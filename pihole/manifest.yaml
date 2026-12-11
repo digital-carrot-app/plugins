@@ -1,6 +1,9 @@
 ---
 name: Pi-Hole Website Blocker
 description: Block distractions for any device on your local network.
+uiConfig:
+  icon:
+    materialIcon: dns
 minimum_app_version: v1.3.0
 plugin_config_schema: plugin_config
 
