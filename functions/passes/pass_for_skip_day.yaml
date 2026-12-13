@@ -14,6 +14,7 @@ expression: |2-
   		}
 
 name: Earn passes on rest days
+instanceNameTemplate: Earn a pass on rest days
 shortDescription: Earn a pass when you complete this goal on a rest day.
 passes: {}
 uiConfig:

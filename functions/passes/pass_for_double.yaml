@@ -15,6 +15,7 @@ expression: |2-
   		}
 
 name: Earn passes for doubling your goal
+instanceNameTemplate: Earn a pass for doubling your goal
 shortDescription: Earn a pass when you achieve double your daily goal.
 passes: {}
 uiConfig:

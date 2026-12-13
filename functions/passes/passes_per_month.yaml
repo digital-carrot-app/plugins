@@ -18,6 +18,7 @@ paramSchema:
       type_input: integer
       default: 3
 name: Monthly Passes
+instanceNameTemplate: ${self.cfg.num_passes} passes per month
 shortDescription: Earn a set number of passes each month.
 checkEditCommitted:
   expression: |

@@ -15,6 +15,8 @@ paramSchema:
         dayPicker:
           multiple_select: true
 name: Skip Day
+instanceNameTemplate: >-
+  ${"Rest days: " + ["January","February","March","April","May","June","July","August","September","October","November","December"][int(self.cfg.days[0].month)-1] + " " + string(int(self.cfg.days[0].day)) + (len(self.cfg.days) > 1 ? " and " + string(len(self.cfg.days)-1) + " other" + (len(self.cfg.days) > 2 ? "s" : "") : "")}
 shortDescription: Skip this goal on specific days of the year.
 checkEditCommitted:
   expression: |
