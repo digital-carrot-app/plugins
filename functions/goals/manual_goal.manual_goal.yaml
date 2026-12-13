@@ -8,9 +8,6 @@ requiredData:
         functionId: single_task
         createUnique: true
         dataSourceName: Daily Task
-conditionWidgets:
-  rightBox:
-
 shortDescription: A single task that you have to manually check off every day.
 uiConfig:
   defaultIcon:

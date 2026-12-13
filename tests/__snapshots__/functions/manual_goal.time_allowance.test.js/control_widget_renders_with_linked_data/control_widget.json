@@ -1,0 +1,64 @@
+{
+  "jsonSchemaWidget": null,
+  "messageErrors": {
+    "errors": [],
+    "integrityErrors": []
+  },
+  "props": {
+    "current_task": "",
+    "data_source_id": "<id>",
+    "toggle_task_name": "Unblock distractions"
+  },
+  "render": {
+    "backgroundColor": "none",
+    "border": null,
+    "dynamicValues": "",
+    "isExpanded": false,
+    "isHidden": false,
+    "onTap": [],
+    "padding": null,
+    "row": {
+      "align": "end",
+      "children": [
+        {
+          "backgroundColor": "none",
+          "border": null,
+          "button": {
+            "display": "",
+            "icon": "play_arrow",
+            "isFullWidth": false,
+            "style": "outlined"
+          },
+          "dynamicValues": "",
+          "isExpanded": false,
+          "isHidden": false,
+          "onTap": [
+            {
+              "apiCall": {
+                "args": {
+                  "current_task": "Unblock distractions"
+                },
+                "argsFromState": {},
+                "dataSource": "<id>",
+                "function": "setTimer",
+                "onSuccess": {
+                  "actions": [
+                    {
+                      "refreshDataSource": {
+                        "dataSourceId": "<id>"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "padding": null
+        }
+      ],
+      "spacing": 0
+    }
+  },
+  "state": null,
+  "widgetDefinition": "Ywotcm1IPxoiu/vTtCMKPxkyt41qDsOHtoAbA0r16+8="
+}

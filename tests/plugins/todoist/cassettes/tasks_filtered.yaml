@@ -1,0 +1,19 @@
+interactions:
+  - request:
+      method: GET
+      url: https://todoist.com/api/v1/tasks/filter?query=%23Work%20%26%20today
+      headers:
+        Authorization:
+          - <REDACTED>
+    response:
+      status: 200
+      headers:
+        Content-Type:
+          - application/json
+      body: |
+        {"results": [
+          {"id": "4", "content": "Filtered task", "checked": false, "priority": 2,
+           "added_at": "2026-12-03T10:00:00Z", "completed_at": null, "updated_at": null,
+           "labels": ["work"], "note_count": 0,
+           "due": {"date": "2026-12-13", "is_recurring": false, "lang": null, "timezone": null}}
+        ], "next_cursor": null}

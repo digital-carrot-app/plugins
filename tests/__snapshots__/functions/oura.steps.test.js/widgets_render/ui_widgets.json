@@ -1,0 +1,13 @@
+{
+  "color": {
+    "color": "green"
+  },
+  "controlWidget": null,
+  "hiddenWidgets": [],
+  "icon": {
+    "materialIcon": "directions_walk"
+  },
+  "overviewWidgets": {},
+  "pinnedWidgets": [],
+  "requiredWidgets": []
+}

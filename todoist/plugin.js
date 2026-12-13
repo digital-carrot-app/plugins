@@ -5,7 +5,7 @@ function tasks(config, params) {
     // go can't handle # (and maybe &) in query params, so we need to replace
     // it with the approriate code.
     var q = params.query.replaceAll("#", "%23");
-    q = params.query.replaceAll("&", "%26");
+    q = q.replaceAll("&", "%26");
     url = url + q;
   } else {
     url = url + "all";

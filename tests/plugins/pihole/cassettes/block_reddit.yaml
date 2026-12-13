@@ -1,0 +1,85 @@
+# Pi-hole's session id and the client IP are generated at runtime, so the
+# recordings redact or wildcard them.
+interactions:
+  - request:
+      method: POST
+      url: http://pi.hole/api/auth/
+      headers:
+        Content-Type:
+          - application/json
+    response:
+      status: 200
+      headers:
+        Content-Type:
+          - application/json
+      body: '{"session": {"sid": "<REDACTED>", "validity": 3600}}'
+
+  - request:
+      method: DELETE
+      url: http://pi.hole/auth/session/<REDACTED>
+    response:
+      status: 200
+      headers:
+        Content-Type:
+          - application/json
+      body: '{}'
+
+  - request:
+      method: GET
+      url: http://pi.hole/api/groups/digital_carrot
+    response:
+      status: 200
+      headers:
+        Content-Type:
+          - application/json
+      body: '{"groups": [{"id": 1, "enabled": true, "comment": "Managed by Digital Carrot"}]}'
+
+  - request:
+      method: GET
+      url: http://pi.hole/api/clients/*
+    response:
+      status: 404
+      headers:
+        Content-Type:
+          - application/json
+      body: '{"clients": []}'
+
+  - request:
+      method: POST
+      url: http://pi.hole/api/clients
+    response:
+      status: 201
+      headers:
+        Content-Type:
+          - application/json
+      body: '{"clients": [{"client": "127.0.0.1", "comment": "Managed by Digital Carrot", "groups": [1]}]}'
+
+  - request:
+      method: GET
+      url: http://pi.hole/api/domains/
+    response:
+      status: 200
+      headers:
+        Content-Type:
+          - application/json
+      body: '{"domains": []}'
+
+  - request:
+      method: POST
+      url: http://pi.hole/api/domains/deny/regex/
+    response:
+      status: 201
+      headers:
+        Content-Type:
+          - application/json
+      body: '{"domains": [{"domain": "(\\.|^)reddit\\.com$", "type": "deny", "kind": "regex", "enabled": true, "comment": "Managed by Digital Carrot", "groups": [1]}]}'
+
+  - request:
+      method: GET
+      url: http://pi.hole/api/domains/
+    response:
+      status: 200
+      headers:
+        Content-Type:
+          - application/json
+      body: '{"domains": [{"domain": "(\\.|^)reddit\\.com$", "type": "deny", "kind": "regex", "enabled": true, "comment": "Managed by Digital Carrot", "groups": [1]}]}'

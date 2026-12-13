@@ -1,0 +1,13 @@
+interactions:
+  - request:
+      method: GET
+      url: https://todoist.com/api/v1/tasks/filter?query=all
+      headers:
+        Authorization:
+          - <REDACTED>
+    response:
+      status: 401
+      headers:
+        Content-Type:
+          - application/json
+      body: '{"error": "Unauthorized"}'

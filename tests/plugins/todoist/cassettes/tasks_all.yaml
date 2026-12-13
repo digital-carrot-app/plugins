@@ -1,0 +1,27 @@
+interactions:
+  - request:
+      method: GET
+      url: https://todoist.com/api/v1/tasks/filter?query=all
+      headers:
+        Authorization:
+          - <REDACTED>
+    response:
+      status: 200
+      headers:
+        Content-Type:
+          - application/json
+      body: |
+        {"results": [
+          {"id": "1", "content": "Write the test framework", "checked": false, "priority": 4,
+           "added_at": "2026-12-01T10:00:00Z", "completed_at": null, "updated_at": null,
+           "labels": ["work"], "note_count": 0,
+           "due": {"date": "2026-12-13", "is_recurring": false, "lang": null, "timezone": null}},
+          {"id": "2", "content": "Review the plan", "checked": true, "priority": 1,
+           "added_at": "2026-12-01T10:00:00Z", "completed_at": "2026-12-02T10:00:00Z", "updated_at": "2026-12-02T10:00:00Z",
+           "labels": [], "note_count": 1,
+           "due": null},
+          {"id": "3", "content": "Ship it", "checked": false, "priority": 1,
+           "added_at": "2026-12-03T10:00:00Z", "completed_at": null, "updated_at": null,
+           "labels": [], "note_count": 0,
+           "due": null}
+        ], "next_cursor": null}
