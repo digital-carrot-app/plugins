@@ -1,3 +1,9 @@
+/// <reference path="./hints.d.ts" />
+
+// Set by activity_summary().
+/** @type {any} */
+var authorized;
+
 function getLocalDateString() {
   const today = new Date();
   const yyyy = today.getFullYear();
@@ -6,19 +12,21 @@ function getLocalDateString() {
   return `${yyyy}-${mm}-${dd}`;
 }
 
-function activity_summary(config, params) {
+/** @type {FitbitFunctions["activity_summary"]} */
+function activity_summary(input) {
   throw "Fitbit is no longer supported. For information on migrating visit digitalcarrot.app/blog";
-  var tokens = token_store.get();
-  if (tokens.original_refresh !== config.login.refresh_token) {
+
+  var tokens = input.imports.token_store.get();
+  if (tokens.original_refresh !== input.config.plugin.login.refresh_token) {
     tokens = {
-      original_refresh: config.login.refresh_token,
-      access_token: config.login.access_token,
-      refresh_token: config.login.refresh_token,
+      original_refresh: input.config.plugin.login.refresh_token,
+      access_token: input.config.plugin.login.access_token,
+      refresh_token: input.config.plugin.login.refresh_token,
     };
-    token_store.save(tokens);
+    input.imports.token_store.save(tokens);
   }
 
-  authorized = http.withOptions({
+  authorized = input.imports.http.withOptions({
     headers: {
       authorization: ["Bearer " + tokens.access_token],
       "Content-Type": ["application/x-www-form-urlencoded"],
@@ -31,7 +39,7 @@ function activity_summary(config, params) {
 
   if (isValid.body.json.success === false) {
     try {
-      var withUrlEncoded = http.withOptions({
+      var withUrlEncoded = input.imports.http.withOptions({
         headers: { "Content-Type": ["application/x-www-form-urlencoded"] },
       });
 
@@ -45,9 +53,9 @@ function activity_summary(config, params) {
 
       tokens.access_token = newCreds.body.json.access_token;
       tokens.refresh_token = newCreds.body.json.refresh_token;
-      token_store.save(tokens);
+      input.imports.token_store.save(tokens);
 
-      authorized = http.withOptions({
+      authorized = input.imports.http.withOptions({
         headers: { authorization: ["Bearer " + tokens.access_token] },
       });
     } catch (e) {

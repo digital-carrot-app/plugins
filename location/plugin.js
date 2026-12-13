@@ -1,5 +1,10 @@
-function location(config, params) {
-  var data = geofence.query(params.location, {});
+/// <reference path="./hints.d.ts" />
+
+// TypeScript's DOM lib already declares a global `location`. Install this
+// export dynamically so the two can coexist without a duplicate identifier.
+/** @type {LocationFunctions["location"]} */
+function location_export(input) {
+  var data = input.imports.geofence.query(input.config.local.location, {});
 
   var enter = 0;
   var exit = 0;
@@ -27,3 +32,5 @@ function location(config, params) {
     last_enter_time: lastEnter,
   };
 }
+
+globalThis["location"] = /** @type {any} */ (location_export);

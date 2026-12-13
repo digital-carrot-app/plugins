@@ -1,5 +1,12 @@
-function tasks(config, params) {
-  http.setOauth(auth.auth(config.login));
+/// <reference path="./hints.d.ts" />
+
+/** @type {TodoistFunctions["tasks"]} */
+function tasks(input) {
+  var params = input.config.local;
+
+  input.imports.http.setOauth(
+    input.imports.auth.auth(input.config.plugin.login),
+  );
   var url = "/api/v1/tasks/filter?query=";
   if (params.query != "" && params.query != undefined) {
     // go can't handle # (and maybe &) in query params, so we need to replace
@@ -10,7 +17,7 @@ function tasks(config, params) {
   } else {
     url = url + "all";
   }
-  var res = http.get(url);
+  var res = input.imports.http.get(url);
   var outTasks = Array();
 
   var count = 0;
@@ -46,7 +53,7 @@ function tasks(config, params) {
     if (res.body.json.next_cursor == undefined) {
       break;
     } else {
-      res = http.get(url + "&cursor=" + res.body.json.next_cursor);
+      res = input.imports.http.get(url + "&cursor=" + res.body.json.next_cursor);
     }
   }
 

@@ -1,19 +1,28 @@
+/// <reference path="./hints.d.ts" />
+
 const COMMENT = "Managed by Digital Carrot";
 
-function enforce(pluginConfig, blockConfig) {
+/** @type {PiholeFunctions["enforce"]} */
+function enforce(input) {
+  var pluginConfig = input.config.plugin;
+
   if (pluginConfig.untrusted_https) {
-    phApi.disableHTTPSVerification();
+    input.imports.phApi.disableHTTPSVerification();
   }
 
-  authedClient = authenticate(pluginConfig);
-  groupId = checkGroup(authedClient, pluginConfig);
+  var authedClient = authenticate(
+    input.imports.phApi,
+    input.imports.sessionStorage,
+    pluginConfig,
+  );
+  var groupId = checkGroup(authedClient, pluginConfig);
 
   // We may not be able to get the client's ip address. If we can't,
   // just skip setting up the client.
   try {
     checkClient(authedClient, groupId);
   } catch (e) {}
-  checkBlocked(authedClient, blockConfig, groupId);
+  checkBlocked(authedClient, input.args.blocks, groupId);
 }
 
 function checkClient(authedClient, groupId) {
@@ -137,7 +146,7 @@ function checkBlocked(authedClient, blockConfig, groupId) {
   }
 }
 
-function authenticate(pluginConfig) {
+function authenticate(phApi, sessionStorage, pluginConfig) {
   var sessionCache = sessionStorage.get();
   var sessionId = "";
 
@@ -217,14 +226,17 @@ function getDomain(name, groups) {
   };
 }
 
-function check_connection(data) {
+/** @type {PiholeFunctions["check_connection"]} */
+function check_connection(input) {
+  var data = input.args.data;
+
   console.log(data);
 
   try {
     if (data.untrusted_https) {
-      phApi.disableHTTPSVerification();
+      input.imports.phApi.disableHTTPSVerification();
     }
-    var auth = phApi.post("/api/auth/", {
+    var auth = input.imports.phApi.post("/api/auth/", {
       json: { password: data.password },
     });
 
@@ -232,10 +244,10 @@ function check_connection(data) {
       return { data: data, errors: { password: "Invalid password" } };
     }
 
-    sessionId = auth.body.json.session.sid;
+    var sessionId = auth.body.json.session.sid;
 
     // clear up the session
-    phApi.delete("/auth/session/" + sessionId);
+    input.imports.phApi.delete("/auth/session/" + sessionId);
   } catch (e) {
     console.log("CAUGHT ERROR");
     console.log(e);

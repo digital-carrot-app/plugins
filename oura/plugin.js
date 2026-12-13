@@ -1,3 +1,5 @@
+/// <reference path="./hints.d.ts" />
+
 function getLocalDateString() {
   const today = new Date();
   const yyyy = today.getFullYear();
@@ -6,10 +8,13 @@ function getLocalDateString() {
   return `${yyyy}-${mm}-${dd}`;
 }
 
-function activity_summary(config, params) {
-  http.setOauth(auth.auth(config.login));
+/** @type {OuraFunctions["activity_summary"]} */
+function activity_summary(input) {
+  input.imports.http.setOauth(
+    input.imports.auth.auth(input.config.plugin.login),
+  );
 
-  var response = http.get(
+  var response = input.imports.http.get(
     `v2/usercollection/daily_activity?start_date=${getLocalDateString()}`,
   );
 
