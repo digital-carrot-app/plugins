@@ -113,7 +113,7 @@ quickstartMigration:
   pluginId: manual_goal
   qsId: time_allowance
   funcId: time_tracker
-  checkShouldMigrate: len(selectVar) == 0
+  checkShouldMigrate: len(select_var ?? []) == 0
   expressionTemplate: |
     let last_started = $qs.data.time_tracker.last_started ?? "";
     let since_start = last_started == "" ? 0 : (now() - date(last_started)).Minutes();
