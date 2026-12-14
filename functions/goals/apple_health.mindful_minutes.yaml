@@ -16,7 +16,6 @@ requiredData:
         pluginId: apple_health
         functionId: mind
         functionParamExpr: '{day: 0}'
-        dataSourceName: Meditation
 instanceNameTemplate: Meditate for ${self.cfg.minutes} minutes
 shortDescription: Meditate for a certain number of minutes
 quickstartMigration:

@@ -16,7 +16,6 @@ requiredData:
         pluginId: apple_health
         functionId: movement
         functionParamExpr: '{day: 0}'
-        dataSourceName: Exercise Minutes
 instanceNameTemplate: Exercise for ${self.cfg.minutes} minutes
 excludePlatforms:
   - android

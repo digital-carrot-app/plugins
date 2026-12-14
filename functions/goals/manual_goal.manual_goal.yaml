@@ -7,7 +7,7 @@ requiredData:
         pluginId: manual_goal
         functionId: single_task
         createUnique: true
-        dataSourceName: Daily Task
+        dataSourceName: "Task: ${self.instance.name}"
 shortDescription: A single task that you have to manually check off every day.
 uiConfig:
   defaultIcon:

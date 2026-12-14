@@ -6,7 +6,6 @@ requiredData:
       default:
         pluginId: apple_reminders
         functionId: due_today
-        dataSourceName: Complete Tasks
 instanceNameTemplate: Finish everything on your todo list.
 shortDescription: Don't have any due or overdue items in the Reminders app.
 quickstartMigration:

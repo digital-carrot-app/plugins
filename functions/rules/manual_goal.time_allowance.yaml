@@ -93,7 +93,6 @@ requiredData:
         functionId: time_tracker
         functionParamExpr: '{tasks: ["Unblock distractions"], max_per_timer: self.cfg.minutes}'
         createUnique: true
-        dataSourceName: Timed Unblock
 instanceNameTemplate: ${self.cfg.minutes} minutes of access per day
 uiConfig:
   defaultIcon:

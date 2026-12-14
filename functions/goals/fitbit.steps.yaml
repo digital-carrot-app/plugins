@@ -16,7 +16,6 @@ requiredData:
       default:
         pluginId: github.com/digital-carrot-app/plugins:fitbit
         functionId: activity_summary
-        dataSourceName: Steps
 instanceNameTemplate: Walk ${self.cfg.steps} steps
 shortDescription: Walk a certain number of steps every day.
 quickstartMigration:

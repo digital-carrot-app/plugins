@@ -23,7 +23,6 @@ requiredData:
         pluginId: github.com/digital-carrot-app/plugins:location
         functionId: location
         functionParamExpr: '{location: self.cfg.location}'
-        dataSourceName: Spent time in a Location
 shortDescription: Spent a certain amount of time in a location based on your phone's GPS
 checkEditCommitted:
   expression: |
