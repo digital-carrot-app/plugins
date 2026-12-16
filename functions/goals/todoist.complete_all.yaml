@@ -47,3 +47,11 @@ uiConfig:
     materialIcon: checklist
   defaultColor:
     color: indigo
+groups:
+  tasks:
+    options:
+      - id: todoist
+        name: Todoist
+        sort: 10
+        icon:
+          materialIcon: checklist

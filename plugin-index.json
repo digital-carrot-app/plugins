@@ -95,5 +95,10 @@
     "todoist.complete_all": {
       "path": "functions/goals/todoist.complete_all"
     }
+  },
+  "function_groups": {
+    "tasks": {
+      "path": "functions/groups/tasks"
+    }
   }
 }

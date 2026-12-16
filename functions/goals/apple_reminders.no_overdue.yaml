@@ -30,3 +30,11 @@ uiConfig:
               isDone: .is_complete,
             }})
           }
+groups:
+  tasks:
+    options:
+      - id: apple_reminders
+        name: Apple Reminders
+        sort: 20
+        icon:
+          materialIcon: checklist

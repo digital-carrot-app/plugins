@@ -54,6 +54,7 @@ declare interface DcDevFunctionOptions {
   linkedData?: Record<string, { custom: { variablePath: string[]; unit?: string; name?: string } }>;
   passes?: string[];
   skipDays?: string[];
+  createdFrom?: { group: string; option?: string };
 }
 
 declare interface DcDevMockSpec {

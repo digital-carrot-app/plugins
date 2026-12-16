@@ -1,0 +1,7 @@
+name: Finish Tasks
+shortDescription: Finish everything on your to-do list.
+icon:
+  materialIcon: checklist
+color:
+  color: indigo
+goal: {}
