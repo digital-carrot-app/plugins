@@ -11,11 +11,10 @@ paramSchema:
 name: Exercise Minutes
 requiredData:
   movement:
-    dataSources:
-      default:
-        pluginId: apple_health
-        functionId: movement
-        functionParamExpr: '{day: 0}'
+    plugin:
+      pluginId: apple_health
+      functionId: movement
+      functionParamExpr: '{day: 0}'
 instanceNameTemplate: Exercise for ${self.cfg.minutes} minutes
 excludePlatforms:
   - android

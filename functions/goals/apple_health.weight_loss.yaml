@@ -46,11 +46,10 @@ paramSchema:
 name: Lose Weight
 requiredData:
   body:
-    dataSources:
-      default:
-        pluginId: apple_health
-        functionId: body
-        functionParamExpr: '{day: 0}'
+    plugin:
+      pluginId: apple_health
+      functionId: body
+      functionParamExpr: '{day: 0}'
 instanceNameTemplate: Achieve a weight of ${self.cfg.target_weight}.
 shortDescription: Lose a specific amount of weight over time.
 checkEditCommitted:

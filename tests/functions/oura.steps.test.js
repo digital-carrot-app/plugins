@@ -35,7 +35,7 @@ test("creates_the_oura_data_source", (t) => {
 
   t.equal(ds.pluginId, "github.com/digital-carrot-app/plugins:oura");
   t.equal(ds.functionId, "activity_summary");
-  t.equal(ds.name, "Steps");
+  t.equal(ds.name, "Oura Health Data");
 });
 
 test("data_source_error_marks_goal_as_error", (t) => {

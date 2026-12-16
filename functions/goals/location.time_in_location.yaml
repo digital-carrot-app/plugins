@@ -18,11 +18,10 @@ name: Spent time in a Location
 instanceNameTemplate: "Spend ${self.cfg.time_to_spend} minutes in location: ${ctx.appConfig.locations[self.cfg.location].name}"
 requiredData:
   location:
-    dataSources:
-      default:
-        pluginId: github.com/digital-carrot-app/plugins:location
-        functionId: location
-        functionParamExpr: '{location: self.cfg.location}'
+    plugin:
+      pluginId: github.com/digital-carrot-app/plugins:location
+      functionId: location
+      functionParamExpr: '{location: self.cfg.location}'
 shortDescription: Spent a certain amount of time in a location based on your phone's GPS
 checkEditCommitted:
   expression: |

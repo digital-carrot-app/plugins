@@ -24,11 +24,10 @@ paramSchema:
 name: Finish Tasks
 requiredData:
   tasks:
-    dataSources:
-      default:
-        pluginId: github.com/digital-carrot-app/plugins:todoist
-        functionId: tasks
-        functionParamExpr: self.cfg
+    plugin:
+      pluginId: github.com/digital-carrot-app/plugins:todoist
+      functionId: tasks
+      functionParamExpr: self.cfg
 instanceNameTemplate: |-
   ${let task = find(self.instance.params.schema.properties.query.metadata.uiSuggestions, #.value==self.cfg.query)?.name ?? self.cfg.query; "Finish all your tasks. Filter: " + task
   }

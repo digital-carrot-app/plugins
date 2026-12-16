@@ -9,11 +9,10 @@ paramSchema:
 name: Steps
 requiredData:
   movement:
-    dataSources:
-      default:
-        pluginId: apple_health
-        functionId: movement
-        functionParamExpr: '{day: 0}'
+    plugin:
+      pluginId: apple_health
+      functionId: movement
+      functionParamExpr: '{day: 0}'
 instanceNameTemplate: Walk ${self.cfg.steps} steps
 shortDescription: Walk a certain number of steps every day.
 checkEditCommitted:

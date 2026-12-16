@@ -81,18 +81,17 @@ paramSchema:
 requiredData:
   earn_minutes:
     name: earn minutes
-    is_optional: true
-    expected_output_schema:
-      type_input: number
-    allow_custom_variable:
-    allow_multiple_select: true
+    customVariable:
+      isOptional: true
+      expectedOutputSchema:
+        type_input: number
+      allowMultipleSelect: true
   time_tracker:
-    dataSources:
-      default:
-        pluginId: manual_goal
-        functionId: time_tracker
-        functionParamExpr: '{tasks: ["Unblock distractions"], max_per_timer: self.cfg.minutes}'
-        createUnique: true
+    plugin:
+      pluginId: manual_goal
+      functionId: time_tracker
+      functionParamExpr: '{tasks: ["Unblock distractions"], max_per_timer: self.cfg.minutes}'
+      createUnique: true
 instanceNameTemplate: ${self.cfg.minutes} minutes of access per day
 uiConfig:
   defaultIcon:

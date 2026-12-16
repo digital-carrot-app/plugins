@@ -51,7 +51,7 @@ declare interface DcDevFunctionOptions {
   params?: Record<string, unknown>;
   name?: string;
   description?: string;
-  linkedData?: Record<string, unknown>;
+  linkedData?: Record<string, { custom: { variablePath: string[]; unit?: string; name?: string } }>;
   passes?: string[];
   skipDays?: string[];
 }

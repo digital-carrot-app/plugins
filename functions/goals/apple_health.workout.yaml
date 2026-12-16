@@ -68,11 +68,10 @@ paramSchema:
 name: Workout
 requiredData:
   workout:
-    dataSources:
-      default:
-        pluginId: apple_health
-        functionId: workout
-        functionParamExpr: '{day: 0, activity: self.cfg.activity}'
+    plugin:
+      pluginId: apple_health
+      functionId: workout
+      functionParamExpr: '{day: 0, activity: self.cfg.activity}'
 instanceNameTemplate: Burn ${self.cfg.calories} calories by working out (${self.cfg.activity})
 shortDescription: Record a workout using a fitness tracker such as an Apple Watch
 checkEditCommitted:

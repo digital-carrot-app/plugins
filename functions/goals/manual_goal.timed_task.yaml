@@ -29,12 +29,11 @@ paramSchema:
 name: Timed Daily Task
 requiredData:
   time_tracker:
-    dataSources:
-      default:
-        pluginId: manual_goal
-        functionId: time_tracker
-        functionParamExpr: '{tasks: [self.cfg.name]}'
-        createUnique: true
+    plugin:
+      pluginId: manual_goal
+      functionId: time_tracker
+      functionParamExpr: '{tasks: [self.cfg.name]}'
+      createUnique: true
 instanceNameTemplate: Spend ${self.cfg.minutes} minutes on '${self.cfg.name}'
 shortDescription: A daily task that requires you to spend a certain amount of time on it.
 checkEditCommitted:

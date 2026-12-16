@@ -2,12 +2,11 @@ expression: data.single_task.completed
 name: Daily Task
 requiredData:
   single_task:
-    dataSources:
-      default:
-        pluginId: manual_goal
-        functionId: single_task
-        createUnique: true
-        dataSourceName: "Task: ${self.instance.name}"
+    plugin:
+      pluginId: manual_goal
+      functionId: single_task
+      createUnique: true
+      dataSourceName: "Task: ${self.instance.name}"
 shortDescription: A single task that you have to manually check off every day.
 uiConfig:
   defaultIcon:

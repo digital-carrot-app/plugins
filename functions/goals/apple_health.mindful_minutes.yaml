@@ -11,11 +11,10 @@ paramSchema:
 name: Meditation
 requiredData:
   mind:
-    dataSources:
-      default:
-        pluginId: apple_health
-        functionId: mind
-        functionParamExpr: '{day: 0}'
+    plugin:
+      pluginId: apple_health
+      functionId: mind
+      functionParamExpr: '{day: 0}'
 instanceNameTemplate: Meditate for ${self.cfg.minutes} minutes
 shortDescription: Meditate for a certain number of minutes
 quickstartMigration:

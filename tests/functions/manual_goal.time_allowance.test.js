@@ -52,7 +52,7 @@ test("creates_the_time_tracker_data_source", (t) => {
 
   t.equal(ds.pluginId, "manual_goal");
   t.equal(ds.functionId, "time_tracker");
-  t.equal(ds.name, "Timed Unblock");
+  t.equal(ds.name, "Track time on Unblock distractions");
   t.equal(rule.name(), "60 minutes of access per day");
 });
 
