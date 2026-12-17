@@ -4,4 +4,4 @@ icon:
   materialIcon: checklist
 color:
   color: indigo
-goal: {}
+type: FUNCTION_TYPE_GOAL
