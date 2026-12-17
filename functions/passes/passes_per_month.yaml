@@ -30,3 +30,4 @@ uiConfig:
     materialIcon: calendar_month
   defaultColor:
     color: gold
+defaultToSingleton: true
